@@ -1,7 +1,7 @@
 // Congo Grey Parrot: demonstração da página do projeto.
 // Tudo roda aqui no navegador. A página não envia nada a lugar nenhum:
-// o único pedido de rede é testes.json, no mesmo endereço da página.
-// Texto vindo de fora (testes.json) só entra pela propriedade textContent.
+// os únicos pedidos de rede são testes.json e testes-historico.json, no mesmo endereço da página.
+// Texto vindo de fora (esses JSON) só entra pela propriedade textContent.
 "use strict";
 
 (function () {
@@ -394,6 +394,63 @@
     $("selo-texto").textContent = falharam === 0 ? fmt(total) + " testes automáticos passando" : fmt(falharam) + " de " + fmt(total) + " testes falhando";
     selo.classList.toggle("falhou", falharam > 0);
   }
+  // ---------- Histórico das execuções ----------
+  const RESULTADOS = { success: "passou", failure: "falhou", cancelled: "cancelada" };
+  const URL_RUN = /^https:\/\/github\.com\/thaynabds\/CongoGreyParrot\/actions\/runs\/\d+$/;
+  function mostrarHistorico(dados) {
+    const lista = (Array.isArray(dados.execucoes) ? dados.execucoes : []).filter((e) =>
+      e && numero(e.total) !== null && numero(e.falharam) !== null && typeof e.data === "string").slice(0, 500);
+    if (!lista.length) throw new Error("histórico vazio");
+    const corpo = $("h-tabela");
+    const desenhar = (quantas) => {
+      corpo.textContent = "";
+      lista.slice(0, quantas).forEach((e) => {
+        const tr = el("tr");
+        const quando = new Date(e.data);
+        tr.appendChild(el("td", isNaN(quando) ? "–" : quando.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })));
+        const origem = (e.evento === "pull_request" ? "PR · " : "") + String(e.branch || "").slice(0, 60);
+        tr.appendChild(el("td", origem));
+        tr.appendChild(el("td", fmt(e.total), "n"));
+        tr.appendChild(el("td", fmt(e.falharam), "n"));
+        const td = el("td");
+        const chave = Object.prototype.hasOwnProperty.call(RESULTADOS, e.conclusao) ? e.conclusao : "cancelled";
+        const rotulo = el("span", RESULTADOS[chave], "resultado " + chave);
+        if (typeof e.execucao === "string" && URL_RUN.test(e.execucao)) {
+          const a = el("a");
+          a.href = e.execucao;
+          a.appendChild(rotulo);
+          td.appendChild(a);
+        } else td.appendChild(rotulo);
+        tr.appendChild(td);
+        corpo.appendChild(tr);
+      });
+    };
+    desenhar(12);
+    const mais = $("h-mais");
+    if (lista.length > 12) {
+      mais.hidden = false;
+      mais.textContent = "Mostrar todas as " + fmt(lista.length) + " execuções";
+      mais.addEventListener("click", () => { desenhar(lista.length); mais.hidden = true; });
+    }
+    const primeira = lista[lista.length - 1];
+    const ultima = lista[0];
+    const desde = new Date(primeira.data);
+    $("h-resumo").textContent = fmt(lista.length) + " execuções registradas" +
+      (isNaN(desde) ? "" : " desde " + desde.toLocaleDateString("pt-BR", { dateStyle: "long" })) +
+      ". Os testes foram de " + fmt(primeira.total) + " para " + fmt(ultima.total) + ".";
+  }
+  fetch("testes-historico.json", { cache: "no-cache", credentials: "omit" })
+    .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+    .then(mostrarHistorico)
+    .catch(() => {
+      $("h-tabela").textContent = "";
+      const tr = el("tr");
+      const td = el("td", "O histórico aparece depois da próxima execução dos testes no GitHub.");
+      td.colSpan = 5;
+      tr.appendChild(td);
+      $("h-tabela").appendChild(tr);
+    });
+
   fetch("testes.json", { cache: "no-cache", credentials: "omit" })
     .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
     .then(mostrarTestes)

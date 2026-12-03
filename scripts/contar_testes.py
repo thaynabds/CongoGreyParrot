@@ -29,6 +29,7 @@ NOMES = {
     "android": "Celular (Android)",
     "site": "Página do projeto",
     "site-navegador": "Página do projeto no navegador",
+    "projeto": "Scripts, configurações e empacotamento",
 }
 URL_EXECUCAO = re.compile(r"^https://github\.com/thaynabds/CongoGreyParrot/actions/runs/\d+$")
 

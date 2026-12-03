@@ -243,3 +243,9 @@ table.suites tr:last-child td { border-bottom: 0; }
 
 footer { text-align: center; padding: 28px 20px; color: var(--suave); border-top: 1px solid var(--borda); background: var(--cartao); font-size: .95rem; }
 table.suites th.n { text-align: right; }
+.titulo-historico { margin: 28px 0 4px; font-size: 1.15rem; }
+.rolagem-tabela { overflow-x: auto; }
+.resultado { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.resultado::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--destaque); }
+.resultado.failure::before { background: #c62828; }
+.resultado.cancelled::before { background: var(--borda); }

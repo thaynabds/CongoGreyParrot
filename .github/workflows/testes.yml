@@ -128,8 +128,27 @@ jobs:
           name: junit-site
           path: resultados/
 
+  projeto:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install pytest pyyaml
+      - name: Scripts, configurações, Flatpak, Android, Foundry, MCP e histórico
+        run: python -m pytest -q -p no:cacheprovider testes-projeto --junitxml=resultados/projeto.xml
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: junit-projeto
+          path: resultados/
+
   contador:
-    needs: [python, mcp, foundry, android, site]
+    needs: [python, mcp, foundry, android, site, projeto]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
@@ -144,6 +163,15 @@ jobs:
           python3 scripts/contar_testes.py resultados --saida site \
             --execucao "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             --commit "${{ github.sha }}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Junta esta execução ao histórico
+        if: ${{ !cancelled() && hashFiles('site/testes.json') != '' }}
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          curl -fsS --max-time 30 https://thaynabds.github.io/CongoGreyParrot/testes-historico.json -o publicado.json || echo '{}' > publicado.json
+          python3 scripts/historico_testes.py juntar --atual site/testes.json --antigas historico/execucoes-antigas.json \
+            --publicado publicado.json --saida site/testes-historico.json \
+            --execucao-id "${{ github.run_id }}" --branch "$BRANCH" --evento "${{ github.event_name }}"
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
@@ -151,10 +179,11 @@ jobs:
           path: |
             site/testes.json
             site/testes-badge.json
+            site/testes-historico.json
 
   publicar:
     # Só publica a página quando todos os testes passaram, no main.
-    needs: [python, mcp, foundry, android, site, contador]
+    needs: [python, mcp, foundry, android, site, projeto, contador]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:

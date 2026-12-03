@@ -324,13 +324,13 @@ adb push texto.txt /sdcard/Download/texto.txt
 
 ## Testes automáticos
 
-A cada envio ao GitHub, o fluxo [Testes](https://github.com/thaynabds/CongoGreyParrot/actions/workflows/testes.yml) roda os testes do computador, do Discord, das reuniões, dos servidores MCP, do módulo do Foundry, do Android e da página do projeto (inclusive num navegador sem tela). O resumo de cada execução mostra a tabela com o número de testes por conjunto, e a página só é publicada quando todos passam. O selo no topo deste README e a seção Testes da [página](https://thaynabdstec.com/ProjectCongoGreyParrot/#testes) mostram os números da última execução.
+A cada envio ao GitHub, o fluxo [Testes](https://github.com/thaynabds/CongoGreyParrot/actions/workflows/testes.yml) roda os testes do computador, do Discord, das reuniões, dos servidores MCP, do módulo do Foundry, do Android, dos scripts e configurações (instaladores, Flatpak, manifesto do Android, AI Conector) e da página do projeto (inclusive num navegador sem tela). O resumo de cada execução mostra a tabela com o número de testes por conjunto, e a página só é publicada quando todos passam. O selo no topo deste README e a seção Testes da [página](https://thaynabdstec.com/ProjectCongoGreyParrot/#testes) mostram os números da última execução. Cada execução também entra no histórico publicado em [testes-historico.json](https://thaynabds.github.io/CongoGreyParrot/testes-historico.json), que começa na primeira execução, em 28/10/2026; as anteriores a 03/12/2026 foram recuperadas dos registros do GitHub Actions (`scripts/historico_testes.py recuperar`) e ficam em [historico/execucoes-antigas.json](historico/execucoes-antigas.json).
 
 Para rodar os testes da página no seu computador:
 
 ```bash
-python3 -m pip install pytest playwright && python3 -m playwright install chromium
-python3 -m pytest testes-site
+python3 -m pip install pytest pyyaml playwright && python3 -m playwright install chromium
+python3 -m pytest testes-site testes-projeto
 ```
 
 As capturas de tela da página são geradas pelo próprio programa, sem dados pessoais: `congo-grey-parrot-desktop/.venv/bin/python scripts/capturar_telas.py`.
