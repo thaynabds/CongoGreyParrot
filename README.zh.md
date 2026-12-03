@@ -2,6 +2,10 @@
 
 > 语言: [Português](README.md) | [English](README.en.md) | [Español](README.es.md) | **中文**
 
+[![Testes](https://img.shields.io/endpoint?url=https%3A%2F%2Fthaynabds.github.io%2FCongoGreyParrot%2Ftestes-badge.json)](https://github.com/thaynabds/CongoGreyParrot/actions/workflows/testes.yml)
+
+> 🔗 **查看界面并试用演示（葡萄牙语）：** https://thaynabdstec.com/ProjectCongoGreyParrot/
+
 四个互不依赖的程序，名称来自非洲灰鹦鹉 *Psittacus erithacus*。每个程序有自己的文件夹、环境和数据。
 
 **作者：** [Thayná Batista da Silva](https://github.com/thaynabds)

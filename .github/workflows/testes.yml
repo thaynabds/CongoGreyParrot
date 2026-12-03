@@ -1,12 +1,20 @@
 name: Testes
 
+# Roda todos os testes a cada mudança. Cada conjunto grava um relatório JUnit;
+# o job "contador" soma tudo, mostra a tabela no resumo da execução e gera os
+# números da página. A página (site/) só é publicada quando todos os testes passam.
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   python:
@@ -27,9 +35,14 @@ jobs:
         if: matrix.programa == 'desktop'
         run: sudo apt-get update && sudo apt-get install -y libegl1 libxkbcommon0 libgl1
       - run: python -m pip install -e ".[mcp,dev]"
-      - run: python -m pytest -q
+      - run: python -m pytest -q --junitxml="$GITHUB_WORKSPACE/resultados/${{ matrix.programa }}.xml"
         env:
           QT_QPA_PLATFORM: offscreen
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: junit-${{ matrix.programa }}
+          path: resultados/
 
   mcp:
     runs-on: ubuntu-latest
@@ -42,9 +55,14 @@ jobs:
       - name: Os quatro servidores MCP num só ambiente
         run: |
           python -m pip install -e "congo-grey-parrot-desktop[mcp,dev]" -e "congo-grey-parrot-reunioes" -e "congo-grey-parrot-discord"
-          python -m pytest -q -p no:cacheprovider mcp/test_tools.py
+          python -m pytest -q -p no:cacheprovider mcp/test_tools.py --junitxml=resultados/mcp.xml
       - name: Registro no Claude e scripts
         run: bash -n congo-grey-parrot-discord/servico.sh && python -c "import json; assert json.load(open('.mcp.json')) == json.load(open('mcp.json'))"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: junit-mcp
+          path: resultados/
 
   foundry:
     runs-on: ubuntu-latest
@@ -52,7 +70,114 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
       - run: node --check congo-grey-parrot-discord/foundry/congo-grey-parrot/scripts/module.js
-      - run: node --test congo-grey-parrot-discord/tests/
+      - run: mkdir -p resultados && node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=resultados/foundry.xml congo-grey-parrot-discord/tests/*.test.mjs
       - run: python3 -c "import json; json.load(open('congo-grey-parrot-discord/foundry/congo-grey-parrot/module.json'))"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: junit-foundry
+          path: resultados/
+
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: congo-grey-parrot-android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew testDebugUnitTest --no-daemon
+      - name: Junta os relatórios
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/resultados"
+          i=0
+          for f in app/build/test-results/testDebugUnitTest/*.xml; do
+            [ -f "$f" ] || continue
+            i=$((i+1)); cp "$f" "$GITHUB_WORKSPACE/resultados/android__$i.xml"
+          done
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: junit-android
+          path: resultados/
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Página sem navegador
+        run: python -m pytest -q -p no:cacheprovider testes-site/test_site.py --junitxml=resultados/site.xml
+      - name: Página no navegador
+        if: ${{ !cancelled() }}
+        run: python -m pytest -q -p no:cacheprovider testes-site/test_navegador.py --junitxml=resultados/site-navegador.xml
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: junit-site
+          path: resultados/
+
+  contador:
+    needs: [python, mcp, foundry, android, site]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: junit-*
+          path: resultados
+          merge-multiple: true
+      - name: Soma os testes
+        run: |
+          python3 scripts/contar_testes.py resultados --saida site \
+            --execucao "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --commit "${{ github.sha }}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: contador
+          path: |
+            site/testes.json
+            site/testes-badge.json
+
+  publicar:
+    # Só publica a página quando todos os testes passaram, no main.
+    needs: [python, mcp, foundry, android, site, contador]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: contador
+          path: site
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

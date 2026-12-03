@@ -1,8 +1,10 @@
-> 🔗 **Demonstração web (transcrição, leitura em voz alta e anotações):** https://thaynabdstec.com/congo-demo/
-
 # Project Congo Grey Parrot
 
 > Idioma: **Português** | [English](README.en.md) | [Español](README.es.md) | [中文](README.zh.md)
+
+[![Testes](https://img.shields.io/endpoint?url=https%3A%2F%2Fthaynabds.github.io%2FCongoGreyParrot%2Ftestes-badge.json)](https://github.com/thaynabds/CongoGreyParrot/actions/workflows/testes.yml)
+
+> 🔗 **Veja as telas e experimente a demonstração:** https://thaynabdstec.com/ProjectCongoGreyParrot/
 
 Quatro programas independentes, nomeados a partir do *Psittacus erithacus*. Cada um tem pasta, ambiente e dados próprios. Nenhum depende dos outros para funcionar.
 
@@ -319,6 +321,19 @@ adb push texto.txt /sdcard/Download/texto.txt
 | Baixar modelo ou voz | Seletor de pasta, antes do download | Esta versão não baixa modelo nem voz |
 | Cópia interna | A pasta padrão fica em Configurações | A lista Arquivos guarda uma cópia na pasta privada do aplicativo |
 | Listas de reprodução do bot | `~/.local/share/congo-grey-parrot-discord/playlists.json` | Não se aplica |
+
+## Testes automáticos
+
+A cada envio ao GitHub, o fluxo [Testes](https://github.com/thaynabds/CongoGreyParrot/actions/workflows/testes.yml) roda os testes do computador, do Discord, das reuniões, dos servidores MCP, do módulo do Foundry, do Android e da página do projeto (inclusive num navegador sem tela). O resumo de cada execução mostra a tabela com o número de testes por conjunto, e a página só é publicada quando todos passam. O selo no topo deste README e a seção Testes da [página](https://thaynabdstec.com/ProjectCongoGreyParrot/#testes) mostram os números da última execução.
+
+Para rodar os testes da página no seu computador:
+
+```bash
+python3 -m pip install pytest playwright && python3 -m playwright install chromium
+python3 -m pytest testes-site
+```
+
+As capturas de tela da página são geradas pelo próprio programa, sem dados pessoais: `congo-grey-parrot-desktop/.venv/bin/python scripts/capturar_telas.py`.
 
 ## Licenças e fontes
 
