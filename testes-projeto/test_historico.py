@@ -121,3 +121,8 @@ def test_recuperar_pula_execucoes_ja_conhecidas(monkeypatch):
     monkeypatch.setattr(h, "gh_json", falso_gh_json)
     assert h.recuperar({1}) == []
     assert len(chamadas) == 1
+
+
+def test_ignora_codigos_de_cor_do_terminal():
+    log = "2026-12-03T13:00:00Z \x1b[32m\x1b[1m54 passed\x1b[0m\x1b[32m in 6.57s\x1b[0m\n\x1b[34mℹ tests 4\x1b[39m\n\x1b]8;;http://x\x07ℹ pass 4"
+    assert h.contar_log(log) == {"total": 58, "passaram": 58, "falharam": 0, "pulados": 0}

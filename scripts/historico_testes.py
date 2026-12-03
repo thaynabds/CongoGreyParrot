@@ -30,7 +30,7 @@ def contar_log(texto: str) -> dict[str, int] | None:
     """Conta testes no log de um job. None quando o job não rodou teste nenhum."""
     total = passaram = falharam = pulados = 0
     achou = False
-    for linha in texto.splitlines():
+    for linha in ANSI.sub("", texto).splitlines():
         linha = re.sub(r"^\S+Z ", "", linha)  # tira o carimbo de hora do GitHub
         # Resumo final do pytest: "== 3 failed, 51 passed, 1 skipped in 6.5s ==" ou "54 passed in 6.57s".
         resumo = re.fullmatch(r"=*\s*((?:\d+ (?:passed|failed|skipped|errors?|xfailed|xpassed|warnings?|deselected)(?:, )?)+) in [\d.]+s.*", linha.strip())
@@ -65,6 +65,18 @@ def gh_json(caminho: str):
     return json.loads(saida)
 
 
+ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\\\)")
+
+
+def baixar_log(job_id: int) -> subprocess.CompletedProcess:
+    comando = ["gh", "api", f"repos/{REPO}/actions/jobs/{int(job_id)}/logs"]
+    log = subprocess.run(comando, capture_output=True, text=True)
+    if log.returncode != 0 and "allow-escape-sequences" in log.stderr:
+        # gh novo recusa logs com códigos de cor; o texto só é lido, e contar_log tira os códigos.
+        log = subprocess.run(comando + ["--allow-escape-sequences"], capture_output=True, text=True)
+    return log
+
+
 def recuperar(conhecidas: set[int] | None = None) -> list[dict]:
     """Lê do GitHub as execuções concluídas que ainda não estão em `conhecidas`."""
     conhecidas = conhecidas or set()
@@ -85,7 +97,7 @@ def recuperar(conhecidas: set[int] | None = None) -> list[dict]:
         for job in jobs:
             if job["conclusion"] in ("skipped", "cancelled") or job["name"] in ("contador", "publicar"):
                 continue
-            log = subprocess.run(["gh", "api", f"repos/{REPO}/actions/jobs/{job['id']}/logs"], capture_output=True, text=True)
+            log = baixar_log(job["id"])
             if log.returncode != 0:
                 motivo = " ".join(log.stderr.split())[:200]
                 print(f"aviso: log do job {job['id']} indisponível: {motivo}", file=sys.stderr)
