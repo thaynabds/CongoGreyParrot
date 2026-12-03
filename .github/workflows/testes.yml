@@ -72,7 +72,7 @@ jobs:
         with:
           node-version: "22"
       - run: node --check congo-grey-parrot-discord/foundry/congo-grey-parrot/scripts/module.js
-      - run: mkdir -p resultados && node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=resultados/foundry.xml congo-grey-parrot-discord/tests/
+      - run: mkdir -p resultados && node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=resultados/foundry.xml congo-grey-parrot-discord/tests/*.test.mjs
       - run: python3 -c "import json; json.load(open('congo-grey-parrot-discord/foundry/congo-grey-parrot/module.json'))"
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
