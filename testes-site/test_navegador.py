@@ -30,6 +30,15 @@ TESTES_FALSOS = {
 }
 
 
+HISTORICO_FALSO = {"execucoes": [
+    {"id": 3, "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/3", "data": "2026-12-03T12:00:00Z",
+     "branch": "<b>main</b>", "evento": "push", "conclusao": "success", "total": 120, "passaram": 120, "falharam": 0, "pulados": 0},
+    {"id": 2, "execucao": "javascript:alert(1)", "data": "2026-11-10T12:00:00Z",
+     "branch": "x", "evento": "pull_request", "conclusao": "failure", "total": 90, "passaram": 89, "falharam": 1, "pulados": 0},
+] + [{"id": 100 + i, "execucao": f"https://github.com/thaynabds/CongoGreyParrot/actions/runs/{100 + i}", "data": f"2026-11-01T0{i % 10}:00:00Z",
+      "branch": "main", "evento": "push", "conclusao": "success", "total": 40, "passaram": 40, "falharam": 0, "pulados": 0} for i in range(15)]}
+
+
 class Silencioso(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -45,8 +54,9 @@ def servir(pasta: Path):
 def copia_site(tmp_path_factory):
     """Cópia do site com um testes.json de exemplo (inclui um nome malicioso)."""
     destino = tmp_path_factory.mktemp("site") / "site"
-    shutil.copytree(SITE, destino, ignore=shutil.ignore_patterns("testes.json", "testes-badge.json"))
+    shutil.copytree(SITE, destino, ignore=shutil.ignore_patterns("testes.json", "testes-badge.json", "testes-historico.json"))
     (destino / "testes.json").write_text(json.dumps(TESTES_FALSOS), encoding="utf-8")
+    (destino / "testes-historico.json").write_text(json.dumps(HISTORICO_FALSO), encoding="utf-8")
     return destino
 
 
@@ -183,10 +193,11 @@ def test_contador_de_testes_e_texto_seguro(abrir):
 
 def test_sem_testes_json_mostra_aviso(abrir, tmp_path):
     pasta = tmp_path / "site"
-    shutil.copytree(SITE, pasta, ignore=shutil.ignore_patterns("testes.json", "testes-badge.json"))
+    shutil.copytree(SITE, pasta, ignore=shutil.ignore_patterns("testes.json", "testes-badge.json", "testes-historico.json"))
     page = abrir(pasta)
     expect(page.locator("#t-total")).to_have_text("–")
     assert "próxima execução" in page.inner_text("#t-tabela")
+    expect(page.locator("#h-tabela")).to_contain_text("próxima execução")
 
 
 def test_tema_da_pagina_fica_salvo(abrir):
@@ -202,3 +213,19 @@ def test_celular_sem_rolagem_lateral(abrir):
     for aba in ("#aba-pc", "#aba-cel", "#aba-dc", "#aba-re"):
         page.click(aba)
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), aba
+
+
+def test_historico_mostra_execucoes_com_texto_seguro(abrir):
+    page = abrir()
+    expect(page.locator("#h-tabela tr")).to_have_count(12)
+    assert page.locator("#h-tabela b").count() == 0, "nome de branch virou HTML"
+    assert "<b>main</b>" in page.inner_text("#h-tabela")
+    links = page.locator("#h-tabela a")
+    hrefs = [links.nth(i).get_attribute("href") for i in range(links.count())]
+    assert all(h.startswith("https://github.com/thaynabds/CongoGreyParrot/actions/runs/") for h in hrefs)
+    assert "falhou" in page.inner_text("#h-tabela")
+    assert "17 execuções registradas" in page.inner_text("#h-resumo")
+    assert "de 40 para 120" in page.inner_text("#h-resumo")
+    page.click("#h-mais")
+    expect(page.locator("#h-tabela tr")).to_have_count(17)
+    assert page.erros == []

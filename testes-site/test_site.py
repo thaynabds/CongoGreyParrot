@@ -169,8 +169,8 @@ def test_links_externos_so_https(pagina):
 def test_script_nao_monta_html_a_partir_de_texto(demo_js):
     for proibido in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval(", "new Function"):
         assert proibido not in demo_js, proibido
-    # O único pedido de rede é o testes.json do mesmo endereço.
-    assert re.findall(r"fetch\(([^,)]+)", demo_js) == ['"testes.json"']
+    # Os únicos pedidos de rede são os dois JSON do mesmo endereço.
+    assert sorted(re.findall(r"fetch\(([^,)]+)", demo_js)) == ['"testes-historico.json"', '"testes.json"']
 
 
 def test_nenhum_dado_pessoal_nos_arquivos_publicados():

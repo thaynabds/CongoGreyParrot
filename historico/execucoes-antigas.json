@@ -1,0 +1,1507 @@
+{
+ "execucoes": [
+  {
+   "id": 47039593474,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/47039593474",
+   "data": "2026-12-03T05:02:00Z",
+   "commit": "a265cc483866",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 159,
+   "passaram": 159,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "Celular (Android)": {
+     "total": 3,
+     "passaram": 3,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "Computador (Linux)": {
+     "total": 54,
+     "passaram": 54,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "Bot de Discord": {
+     "total": 34,
+     "passaram": 34,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "Módulo do Foundry (JavaScript)": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "Servidores MCP (AI Conector)": {
+     "total": 18,
+     "passaram": 18,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "Anotações de reunião": {
+     "total": 13,
+     "passaram": 13,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "Página do projeto no navegador": {
+     "total": 11,
+     "passaram": 11,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "Página do projeto": {
+     "total": 22,
+     "passaram": 22,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 47039509040,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/47039509040",
+   "data": "2026-12-03T05:01:18Z",
+   "commit": "d57a833f5143",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "cancelled",
+   "total": 84,
+   "passaram": 84,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "site": {
+     "total": 33,
+     "passaram": 33,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 34,
+     "passaram": 34,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 13,
+     "passaram": 13,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 47039175683,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/47039175683",
+   "data": "2026-12-03T04:58:40Z",
+   "commit": "82f1c278ff5f",
+   "branch": "pagina-demonstracao-telas",
+   "evento": "pull_request",
+   "conclusao": "success",
+   "total": 156,
+   "passaram": 156,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "site": {
+     "total": 33,
+     "passaram": 33,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 34,
+     "passaram": 34,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 54,
+     "passaram": 54,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 13,
+     "passaram": 13,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "mcp": {
+     "total": 18,
+     "passaram": 18,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 47038857141,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/47038857141",
+   "data": "2026-12-03T04:55:59Z",
+   "commit": "a9ac7f264eaa",
+   "branch": "pagina-demonstracao-telas",
+   "evento": "pull_request",
+   "conclusao": "failure",
+   "total": 153,
+   "passaram": 152,
+   "falharam": 1,
+   "pulados": 0,
+   "suites": {
+    "site": {
+     "total": 33,
+     "passaram": 33,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 34,
+     "passaram": 34,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 13,
+     "passaram": 13,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "mcp": {
+     "total": 18,
+     "passaram": 18,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 1,
+     "passaram": 0,
+     "falharam": 1,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 54,
+     "passaram": 54,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 46796904901,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/46796904901",
+   "data": "2026-12-02T02:41:04Z",
+   "commit": "b3f92478af73",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 123,
+   "passaram": 123,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "mcp": {
+     "total": 18,
+     "passaram": 18,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 54,
+     "passaram": 54,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 13,
+     "passaram": 13,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 34,
+     "passaram": 34,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 43746677044,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/43746677044",
+   "data": "2026-11-15T18:25:23Z",
+   "commit": "63de4ebaee97",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 123,
+   "passaram": 123,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "python (reunioes)": {
+     "total": 13,
+     "passaram": 13,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "mcp": {
+     "total": 18,
+     "passaram": 18,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 54,
+     "passaram": 54,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 34,
+     "passaram": 34,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 43674668643,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/43674668643",
+   "data": "2026-11-15T03:58:09Z",
+   "commit": "d3afcb3f729d",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 123,
+   "passaram": 123,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "mcp": {
+     "total": 18,
+     "passaram": 18,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 13,
+     "passaram": 13,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 54,
+     "passaram": 54,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 34,
+     "passaram": 34,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 43674595892,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/43674595892",
+   "data": "2026-11-15T03:57:03Z",
+   "commit": "1c0b74492441",
+   "branch": "feat/ler-janela-sistema",
+   "evento": "pull_request",
+   "conclusao": "success",
+   "total": 123,
+   "passaram": 123,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "mcp": {
+     "total": 18,
+     "passaram": 18,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 54,
+     "passaram": 54,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 34,
+     "passaram": 34,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 13,
+     "passaram": 13,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 43658836301,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/43658836301",
+   "data": "2026-11-15T00:34:22Z",
+   "commit": "26a73ae1a9b3",
+   "branch": "feat/ler-janela-sistema",
+   "evento": "pull_request",
+   "conclusao": "success",
+   "total": 114,
+   "passaram": 114,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 45,
+     "passaram": 45,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "mcp": {
+     "total": 18,
+     "passaram": 18,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 34,
+     "passaram": 34,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 13,
+     "passaram": 13,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 43658493225,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/43658493225",
+   "data": "2026-11-15T00:30:20Z",
+   "commit": "0222ae618ea8",
+   "branch": "feat/ler-janela-sistema",
+   "evento": "pull_request",
+   "conclusao": "success",
+   "total": 110,
+   "passaram": 110,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "mcp": {
+     "total": 18,
+     "passaram": 18,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 41,
+     "passaram": 41,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 34,
+     "passaram": 34,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 13,
+     "passaram": 13,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 43654439705,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/43654439705",
+   "data": "2026-11-14T23:40:52Z",
+   "commit": "a18456e5598f",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 101,
+   "passaram": 101,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 34,
+     "passaram": 34,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "mcp": {
+     "total": 18,
+     "passaram": 18,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 13,
+     "passaram": 13,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 32,
+     "passaram": 32,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 43652494832,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/43652494832",
+   "data": "2026-11-14T23:17:36Z",
+   "commit": "1f967ea8a2bf",
+   "branch": "docs/ler-a-tela-readme",
+   "evento": "pull_request",
+   "conclusao": "success",
+   "total": 101,
+   "passaram": 101,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "python (desktop)": {
+     "total": 32,
+     "passaram": 32,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 34,
+     "passaram": 34,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "mcp": {
+     "total": 18,
+     "passaram": 18,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 13,
+     "passaram": 13,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 43652385350,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/43652385350",
+   "data": "2026-11-14T23:16:19Z",
+   "commit": "2792885216e4",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 101,
+   "passaram": 101,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "mcp": {
+     "total": 18,
+     "passaram": 18,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 13,
+     "passaram": 13,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 34,
+     "passaram": 34,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 32,
+     "passaram": 32,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 43602846595,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/43602846595",
+   "data": "2026-11-14T14:03:22Z",
+   "commit": "6967d6ccec29",
+   "branch": "feat/ler-a-tela",
+   "evento": "pull_request",
+   "conclusao": "success",
+   "total": 101,
+   "passaram": 101,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "python (discord)": {
+     "total": 34,
+     "passaram": 34,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 13,
+     "passaram": 13,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "mcp": {
+     "total": 18,
+     "passaram": 18,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 32,
+     "passaram": 32,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 43226556273,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/43226556273",
+   "data": "2026-11-12T13:21:45Z",
+   "commit": "f5b2bbbb9a11",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 97,
+   "passaram": 97,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "mcp": {
+     "total": 18,
+     "passaram": 18,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 13,
+     "passaram": 13,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 34,
+     "passaram": 34,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 28,
+     "passaram": 28,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 43182799907,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/43182799907",
+   "data": "2026-11-12T08:25:22Z",
+   "commit": "abb46b80ed66",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 97,
+   "passaram": 97,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "mcp": {
+     "total": 18,
+     "passaram": 18,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 34,
+     "passaram": 34,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 13,
+     "passaram": 13,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 28,
+     "passaram": 28,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 42808329238,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/42808329238",
+   "data": "2026-11-10T11:32:41Z",
+   "commit": "fea200264780",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 85,
+   "passaram": 85,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 27,
+     "passaram": 27,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 12,
+     "passaram": 12,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "mcp": {
+     "total": 10,
+     "passaram": 10,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 32,
+     "passaram": 32,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 42718275870,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/42718275870",
+   "data": "2026-11-09T23:10:35Z",
+   "commit": "f1ee18587a37",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 85,
+   "passaram": 85,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "python (desktop)": {
+     "total": 27,
+     "passaram": 27,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "mcp": {
+     "total": 10,
+     "passaram": 10,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 32,
+     "passaram": 32,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 12,
+     "passaram": 12,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 42716249618,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/42716249618",
+   "data": "2026-11-09T22:56:20Z",
+   "commit": "c8521d862ffa",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 85,
+   "passaram": 85,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 12,
+     "passaram": 12,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "mcp": {
+     "total": 10,
+     "passaram": 10,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 27,
+     "passaram": 27,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 32,
+     "passaram": 32,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 42683772524,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/42683772524",
+   "data": "2026-11-09T19:29:07Z",
+   "commit": "cc90dcd57d6c",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 85,
+   "passaram": 85,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "python (desktop)": {
+     "total": 27,
+     "passaram": 27,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "mcp": {
+     "total": 10,
+     "passaram": 10,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 32,
+     "passaram": 32,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 12,
+     "passaram": 12,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 42679144029,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/42679144029",
+   "data": "2026-11-09T19:00:17Z",
+   "commit": "dcd190045c89",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 85,
+   "passaram": 85,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 12,
+     "passaram": 12,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 27,
+     "passaram": 27,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 32,
+     "passaram": 32,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "mcp": {
+     "total": 10,
+     "passaram": 10,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 42676364640,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/42676364640",
+   "data": "2026-11-09T18:42:21Z",
+   "commit": "4319583f424f",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 85,
+   "passaram": 85,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "python (reunioes)": {
+     "total": 12,
+     "passaram": 12,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 27,
+     "passaram": 27,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 32,
+     "passaram": 32,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "mcp": {
+     "total": 10,
+     "passaram": 10,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 42392108916,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/42392108916",
+   "data": "2026-11-07T16:36:01Z",
+   "commit": "e9331c0c3ca5",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 83,
+   "passaram": 83,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "mcp": {
+     "total": 10,
+     "passaram": 10,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 32,
+     "passaram": 32,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 25,
+     "passaram": 25,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 12,
+     "passaram": 12,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 42042045166,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/42042045166",
+   "data": "2026-11-05T14:08:00Z",
+   "commit": "e9331c0c3ca5",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 83,
+   "passaram": 83,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "python (reunioes)": {
+     "total": 12,
+     "passaram": 12,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 32,
+     "passaram": 32,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "mcp": {
+     "total": 10,
+     "passaram": 10,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 25,
+     "passaram": 25,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 42025815153,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/42025815153",
+   "data": "2026-11-05T12:17:00Z",
+   "commit": "55419f64b2d4",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 82,
+   "passaram": 82,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "mcp": {
+     "total": 9,
+     "passaram": 9,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 25,
+     "passaram": 25,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 32,
+     "passaram": 32,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 12,
+     "passaram": 12,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 41955449772,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/41955449772",
+   "data": "2026-11-05T02:28:37Z",
+   "commit": "0581496a4c35",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 82,
+   "passaram": 82,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "python (discord)": {
+     "total": 32,
+     "passaram": 32,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "mcp": {
+     "total": 9,
+     "passaram": 9,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 12,
+     "passaram": 12,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 25,
+     "passaram": 25,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 41927416193,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/41927416193",
+   "data": "2026-11-04T22:41:07Z",
+   "commit": "66cb7b40bb51",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 79,
+   "passaram": 79,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "mcp": {
+     "total": 9,
+     "passaram": 9,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 12,
+     "passaram": 12,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 32,
+     "passaram": 32,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 22,
+     "passaram": 22,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 41918613751,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/41918613751",
+   "data": "2026-11-04T21:42:40Z",
+   "commit": "41d765f8f5b1",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 78,
+   "passaram": 78,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "python (discord)": {
+     "total": 31,
+     "passaram": 31,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 22,
+     "passaram": 22,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "mcp": {
+     "total": 9,
+     "passaram": 9,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 12,
+     "passaram": 12,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 41911914428,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/41911914428",
+   "data": "2026-11-04T21:00:14Z",
+   "commit": "103ac32ef509",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 75,
+   "passaram": 75,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "mcp": {
+     "total": 9,
+     "passaram": 9,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 28,
+     "passaram": 28,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 22,
+     "passaram": 22,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 12,
+     "passaram": 12,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 41854807142,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/41854807142",
+   "data": "2026-11-04T15:09:31Z",
+   "commit": "ff90c1c899a6",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 66,
+   "passaram": 66,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "mcp": {
+     "total": 7,
+     "passaram": 7,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 24,
+     "passaram": 24,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 22,
+     "passaram": 22,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 9,
+     "passaram": 9,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 41853418693,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/41853418693",
+   "data": "2026-11-04T15:01:20Z",
+   "commit": "d5b6ecd1943b",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 65,
+   "passaram": 65,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 24,
+     "passaram": 24,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 8,
+     "passaram": 8,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 22,
+     "passaram": 22,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "mcp": {
+     "total": 7,
+     "passaram": 7,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 41845074224,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/41845074224",
+   "data": "2026-11-04T14:11:24Z",
+   "commit": "692aecc9e23c",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 49,
+   "passaram": 49,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "foundry": {
+     "total": 4,
+     "passaram": 4,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 3,
+     "passaram": 3,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "mcp": {
+     "total": 3,
+     "passaram": 3,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 22,
+     "passaram": 22,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 17,
+     "passaram": 17,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  },
+  {
+   "id": 40779736937,
+   "execucao": "https://github.com/thaynabds/CongoGreyParrot/actions/runs/40779736937",
+   "data": "2026-10-28T22:24:33Z",
+   "commit": "2949211f4ad7",
+   "branch": "main",
+   "evento": "push",
+   "conclusao": "success",
+   "total": 43,
+   "passaram": 43,
+   "falharam": 0,
+   "pulados": 0,
+   "suites": {
+    "mcp": {
+     "total": 3,
+     "passaram": 3,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (discord)": {
+     "total": 16,
+     "passaram": 16,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (desktop)": {
+     "total": 21,
+     "passaram": 21,
+     "falharam": 0,
+     "pulados": 0
+    },
+    "python (reunioes)": {
+     "total": 3,
+     "passaram": 3,
+     "falharam": 0,
+     "pulados": 0
+    }
+   }
+  }
+ ]
+}
