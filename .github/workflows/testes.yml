@@ -151,6 +151,9 @@ jobs:
     needs: [python, mcp, foundry, android, site, projeto]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -167,11 +170,13 @@ jobs:
         if: ${{ !cancelled() && hashFiles('site/testes.json') != '' }}
         env:
           BRANCH: ${{ github.head_ref || github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           curl -fsS --max-time 30 https://thaynabds.github.io/CongoGreyParrot/testes-historico.json -o publicado.json || echo '{}' > publicado.json
           python3 scripts/historico_testes.py juntar --atual site/testes.json --antigas historico/execucoes-antigas.json \
             --publicado publicado.json --saida site/testes-historico.json \
-            --execucao-id "${{ github.run_id }}" --branch "$BRANCH" --evento "${{ github.event_name }}"
+            --execucao-id "${{ github.run_id }}" --branch "$BRANCH" --evento "${{ github.event_name }}" --recuperar-faltando
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

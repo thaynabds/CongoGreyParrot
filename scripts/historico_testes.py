@@ -65,7 +65,9 @@ def gh_json(caminho: str):
     return json.loads(saida)
 
 
-def recuperar() -> list[dict]:
+def recuperar(conhecidas: set[int] | None = None) -> list[dict]:
+    """Lê do GitHub as execuções concluídas que ainda não estão em `conhecidas`."""
+    conhecidas = conhecidas or set()
     execucoes = []
     pagina = 1
     while True:
@@ -76,7 +78,7 @@ def recuperar() -> list[dict]:
         pagina += 1
     historico = []
     for run in execucoes:
-        if run["status"] != "completed":
+        if run["status"] != "completed" or run["id"] in conhecidas:
             continue
         jobs = gh_json(f"repos/{REPO}/actions/runs/{run['id']}/jobs?per_page=100")["jobs"]
         suites = {}
@@ -139,7 +141,14 @@ def juntar(args) -> dict:
     suites = {s["nome"]: {k: s[k] for k in ("total", "passaram", "falharam", "pulados")} for s in atual["suites"]}
     conclusao = "success" if atual["falharam"] == 0 else "failure"
     nova = entrada(args.execucao_id, atual["data"], atual.get("commit", ""), args.branch, args.evento, conclusao, suites)
-    execucoes = ordenar(ler(args.publicado) + ler(args.antigas) + [nova])
+    execucoes = ler(args.publicado) + ler(args.antigas) + [nova]
+    if args.recuperar_faltando:
+        # Execuções de PR e as que rodaram entre duas publicações: lê dos registros do GitHub.
+        try:
+            execucoes += recuperar({e["id"] for e in execucoes if isinstance(e, dict) and isinstance(e.get("id"), int)})
+        except (subprocess.CalledProcessError, OSError, KeyError, json.JSONDecodeError) as erro:
+            print(f"aviso: não deu para recuperar execuções faltando: {erro}", file=sys.stderr)
+    execucoes = ordenar(execucoes)
     return {"execucoes": execucoes, "total_execucoes": len(execucoes)}
 
 
@@ -156,6 +165,7 @@ def main(argv=None) -> int:
     j.add_argument("--execucao-id", type=int, required=True)
     j.add_argument("--branch", required=True)
     j.add_argument("--evento", required=True)
+    j.add_argument("--recuperar-faltando", action="store_true", help="busca no GitHub as execuções que faltam (precisa do gh)")
     args = parser.parse_args(argv)
     if args.acao == "recuperar":
         execucoes = recuperar()
