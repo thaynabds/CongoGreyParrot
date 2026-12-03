@@ -22,3 +22,5 @@ congo-narracao/
 
 # Configuração local de ferramentas do editor
 .claude/
+site/testes.json
+site/testes-badge.json

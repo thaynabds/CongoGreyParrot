@@ -2,6 +2,10 @@
 
 > Language: [Português](README.md) | **English** | [Español](README.es.md) | [中文](README.zh.md)
 
+[![Testes](https://img.shields.io/endpoint?url=https%3A%2F%2Fthaynabds.github.io%2FCongoGreyParrot%2Ftestes-badge.json)](https://github.com/thaynabds/CongoGreyParrot/actions/workflows/testes.yml)
+
+> 🔗 **See the screens and try the demo (Portuguese):** https://thaynabdstec.com/ProjectCongoGreyParrot/
+
 Four separate programs, named after *Psittacus erithacus*. Each has its own folder, environment and data.
 
 **Author:** [Thayná Batista da Silva](https://github.com/thaynabds)
