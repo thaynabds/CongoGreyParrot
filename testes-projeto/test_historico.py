@@ -104,3 +104,25 @@ def test_execucoes_antigas_recuperadas_do_github():
     assert min(e["data"] for e in execucoes).startswith("2026-10-28"), "a primeira execução no GitHub é de 28/10/2026"
     texto = json.dumps(dados)
     assert "/home/" not in texto and "@" not in texto
+
+
+def test_recuperar_pula_execucoes_ja_conhecidas(monkeypatch):
+    chamadas = []
+
+    def falso_gh_json(caminho):
+        chamadas.append(caminho)
+        if "workflows/testes.yml/runs" in caminho:
+            return {"workflow_runs": [
+                {"id": 1, "status": "completed", "created_at": "2026-11-01T00:00:00Z", "head_sha": "a" * 40, "head_branch": "main", "event": "push", "conclusion": "success"},
+                {"id": 2, "status": "in_progress", "created_at": "2026-11-02T00:00:00Z", "head_sha": "b" * 40, "head_branch": "x", "event": "push", "conclusion": None},
+            ]}
+        raise AssertionError(f"não devia abrir os jobs de uma execução conhecida: {caminho}")
+
+    monkeypatch.setattr(h, "gh_json", falso_gh_json)
+    assert h.recuperar({1}) == []
+    assert len(chamadas) == 1
+
+
+def test_ignora_codigos_de_cor_do_terminal():
+    log = "2026-12-03T13:00:00Z \x1b[32m\x1b[1m54 passed\x1b[0m\x1b[32m in 6.57s\x1b[0m\n\x1b[34mℹ tests 4\x1b[39m\n\x1b]8;;http://x\x07ℹ pass 4"
+    assert h.contar_log(log) == {"total": 58, "passaram": 58, "falharam": 0, "pulados": 0}

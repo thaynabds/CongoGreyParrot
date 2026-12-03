@@ -30,7 +30,7 @@ def contar_log(texto: str) -> dict[str, int] | None:
     """Conta testes no log de um job. None quando o job não rodou teste nenhum."""
     total = passaram = falharam = pulados = 0
     achou = False
-    for linha in texto.splitlines():
+    for linha in ANSI.sub("", texto).splitlines():
         linha = re.sub(r"^\S+Z ", "", linha)  # tira o carimbo de hora do GitHub
         # Resumo final do pytest: "== 3 failed, 51 passed, 1 skipped in 6.5s ==" ou "54 passed in 6.57s".
         resumo = re.fullmatch(r"=*\s*((?:\d+ (?:passed|failed|skipped|errors?|xfailed|xpassed|warnings?|deselected)(?:, )?)+) in [\d.]+s.*", linha.strip())
@@ -65,7 +65,21 @@ def gh_json(caminho: str):
     return json.loads(saida)
 
 
-def recuperar() -> list[dict]:
+ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\\\)")
+
+
+def baixar_log(job_id: int) -> subprocess.CompletedProcess:
+    comando = ["gh", "api", f"repos/{REPO}/actions/jobs/{int(job_id)}/logs"]
+    log = subprocess.run(comando, capture_output=True, text=True)
+    if log.returncode != 0 and "allow-escape-sequences" in log.stderr:
+        # gh novo recusa logs com códigos de cor; o texto só é lido, e contar_log tira os códigos.
+        log = subprocess.run(comando + ["--allow-escape-sequences"], capture_output=True, text=True)
+    return log
+
+
+def recuperar(conhecidas: set[int] | None = None) -> list[dict]:
+    """Lê do GitHub as execuções concluídas que ainda não estão em `conhecidas`."""
+    conhecidas = conhecidas or set()
     execucoes = []
     pagina = 1
     while True:
@@ -76,16 +90,17 @@ def recuperar() -> list[dict]:
         pagina += 1
     historico = []
     for run in execucoes:
-        if run["status"] != "completed":
+        if run["status"] != "completed" or run["id"] in conhecidas:
             continue
         jobs = gh_json(f"repos/{REPO}/actions/runs/{run['id']}/jobs?per_page=100")["jobs"]
         suites = {}
         for job in jobs:
             if job["conclusion"] in ("skipped", "cancelled") or job["name"] in ("contador", "publicar"):
                 continue
-            log = subprocess.run(["gh", "api", f"repos/{REPO}/actions/jobs/{job['id']}/logs"], capture_output=True, text=True)
+            log = baixar_log(job["id"])
             if log.returncode != 0:
-                print(f"aviso: log do job {job['id']} indisponível", file=sys.stderr)
+                motivo = " ".join(log.stderr.split())[:200]
+                print(f"aviso: log do job {job['id']} indisponível: {motivo}", file=sys.stderr)
                 continue
             contagem = contar_log(log.stdout)
             if contagem:
@@ -139,7 +154,14 @@ def juntar(args) -> dict:
     suites = {s["nome"]: {k: s[k] for k in ("total", "passaram", "falharam", "pulados")} for s in atual["suites"]}
     conclusao = "success" if atual["falharam"] == 0 else "failure"
     nova = entrada(args.execucao_id, atual["data"], atual.get("commit", ""), args.branch, args.evento, conclusao, suites)
-    execucoes = ordenar(ler(args.publicado) + ler(args.antigas) + [nova])
+    execucoes = ler(args.publicado) + ler(args.antigas) + [nova]
+    if args.recuperar_faltando:
+        # Execuções de PR e as que rodaram entre duas publicações: lê dos registros do GitHub.
+        try:
+            execucoes += recuperar({e["id"] for e in execucoes if isinstance(e, dict) and isinstance(e.get("id"), int)})
+        except (subprocess.CalledProcessError, OSError, KeyError, json.JSONDecodeError) as erro:
+            print(f"aviso: não deu para recuperar execuções faltando: {erro}", file=sys.stderr)
+    execucoes = ordenar(execucoes)
     return {"execucoes": execucoes, "total_execucoes": len(execucoes)}
 
 
@@ -156,6 +178,7 @@ def main(argv=None) -> int:
     j.add_argument("--execucao-id", type=int, required=True)
     j.add_argument("--branch", required=True)
     j.add_argument("--evento", required=True)
+    j.add_argument("--recuperar-faltando", action="store_true", help="busca no GitHub as execuções que faltam (precisa do gh)")
     args = parser.parse_args(argv)
     if args.acao == "recuperar":
         execucoes = recuperar()
