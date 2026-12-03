@@ -87,7 +87,8 @@ def recuperar(conhecidas: set[int] | None = None) -> list[dict]:
                 continue
             log = subprocess.run(["gh", "api", f"repos/{REPO}/actions/jobs/{job['id']}/logs"], capture_output=True, text=True)
             if log.returncode != 0:
-                print(f"aviso: log do job {job['id']} indisponível", file=sys.stderr)
+                motivo = " ".join(log.stderr.split())[:200]
+                print(f"aviso: log do job {job['id']} indisponível: {motivo}", file=sys.stderr)
                 continue
             contagem = contar_log(log.stdout)
             if contagem:
