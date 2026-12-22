@@ -3,7 +3,7 @@
     "nome": "MLH - Hackathons",
     "url": "https://www.mlh.com/seasons/2027/events",
     "tipo": "hackathon",
-    "area": "",
+    "areas": "",
     "palavras": ["hack"],
     "frequencia": "diaria",
     "seguir_links": false
@@ -12,7 +12,7 @@
     "nome": "Reprograma - programa gratuito de programação",
     "url": "https://reprograma.com.br/",
     "tipo": "bootcamp",
-    "area": "",
+    "areas": "",
     "palavras": ["programa", "processo seletivo", "inscri", "turma"],
     "frequencia": "semanal",
     "seguir_links": true
@@ -21,7 +21,7 @@
     "nome": "PCI Concursos - concursos abertos",
     "url": "https://www.pciconcursos.com.br/concursos/",
     "tipo": "concurso",
-    "area": "ti",
+    "areas": "ti",
     "palavras": [],
     "frequencia": "diaria",
     "seguir_links": false

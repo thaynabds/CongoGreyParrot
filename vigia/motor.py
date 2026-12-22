@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import ipaddress
+import re
 import socket
 import urllib.request
 from urllib.parse import urlsplit, urljoin
 
 from .armazem import Armazem, FREQUENCIAS
+from .areas import classificar, normalizar_lista, fechar
 from .extrair import extrair
 from .relevancia import normalizar, resumir
 
@@ -87,8 +89,17 @@ def _mesmo_host(a: str, b: str) -> bool:
 
 
 def _casa(texto: str, palavras: list[str]) -> bool:
+    """Começo de palavra, sem acento ('hack' casa com 'HackHive'). Termos de até 3 letras
+    precisam ser a palavra inteira: 'ux' não casa com 'Auxiliar' e 'sap' não casa com 'Sapucaia'."""
     t = normalizar(texto)
-    return any(normalizar(p) in t for p in palavras if p.strip())
+    for p in palavras:
+        termo = normalizar(p.strip())
+        if not termo:
+            continue
+        fim = r"(?![\w])" if len(termo) <= 3 else ""
+        if re.search(r"(?<![\w])" + re.escape(termo) + fim, t):
+            return True
+    return False
 
 
 def vigiar_fonte(store: Armazem, fonte: dict) -> dict:
@@ -122,8 +133,10 @@ def vigiar_fonte(store: Armazem, fonte: dict) -> dict:
                 texto = titulo  # sem detalhe: usa o que a lista já mostra
         analise = resumir(texto)
         resultado["encontrados"] += 1
+        # Áreas do item: as que o texto mostra; sem nenhuma, as escolhidas na fonte.
+        areas = classificar(f"{titulo} {texto}") or fechar(normalizar_lista(fonte["area"]))
         novo = store.salvar_item(
-            fonte_id=fonte["id"], url=url, titulo=titulo, tipo=fonte["tipo"], area=fonte["area"],
+            fonte_id=fonte["id"], url=url, titulo=titulo, tipo=fonte["tipo"], area=",".join(areas),
             resumo=analise, pontuacao=analise["pontuacao"],
         )
         resultado["novos"] += int(novo)
