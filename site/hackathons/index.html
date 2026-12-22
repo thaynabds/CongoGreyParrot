@@ -3,68 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Hackathons e programas com chance de contratação | Congo Grey Parrot</title>
-  <meta name="description" content="Hackathons, bootcamps e trainees com inscrição aberta, prazos e o que pode levar à contratação, com os pontos principais destacados das páginas oficiais.">
-  <meta name="author" content="Thayná Batista da Silva">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#1f5e3a">
-  <link rel="canonical" href="https://thaynabds.github.io/CongoGreyParrot/hackathons/index.html">
-  <link rel="icon" href="../favicon.png" type="image/png">
-  <link rel="stylesheet" href="../estilo.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Hackathons e programas com chance de contratação</title>
+  <meta name="description" content="Hackathons, bootcamps e programas de trainee que podem levar à contratação, com prazos e pontos principais destacados automaticamente.">
+  <link rel="stylesheet" href="../vigia/vigia.css">
 </head>
 <body data-tipo="hackathon">
-  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-
-  <div class="topo">
-    <a class="marca" href="../index.html"><img src="../icone.png" alt="" width="32" height="32">Congo Grey Parrot</a>
-    <nav aria-label="Seções da página">
-      <a href="../index.html">Início</a>
-      <a href="../index.html#testes">Testes</a>
-      <a href="../hackathons/index.html" aria-current="page">Hackathons</a>
-      <a href="../concursos/index.html">Concursos</a>
-      <a href="../index.html#instalar">Instalar</a>
-    </nav>
-    <button class="botao-tema" id="botao-tema" type="button" aria-pressed="false">Tema escuro</button>
-  </div>
-
-  <header class="abertura pequena">
-    <div class="dentro">
-      <div>
-        <p class="voltar-site"><a href="../index.html">← Congo Grey Parrot</a></p>
-        <h1>Hackathons e programas</h1>
-        <p class="lead">Hackathons, bootcamps e trainees com inscrição aberta. Os destaques são lidos das páginas oficiais; confira sempre na fonte.</p>
-      </div>
+  <header class="topo-pagina">
+    <div class="wrap">
+      <p class="voltar"><a href="../index.html">← Congo Grey Parrot</a></p>
+      <h1>Hackathons e programas</h1>
+      <p>Hackathons, bootcamps e trainees com inscrição aberta, prazos e o que pode levar à contratação. Os destaques são lidos das páginas oficiais; confira sempre na fonte.</p>
     </div>
   </header>
-
-  <main id="conteudo">
-    <section aria-labelledby="titulo-lista">
-      <h2 id="titulo-lista" class="oculto-visual">Lista</h2>
-      <p class="status-lista" id="status" role="status">Carregando…</p>
-      <div class="barra-lista">
+  <main>
+    <div class="wrap">
+      <p class="status" id="status">Carregando…</p>
+      <div class="barra">
         <div class="filtros">
           <input id="busca" type="search" placeholder="Buscar pelo nome" aria-label="Buscar pelo nome">
-          <details class="areas">
-            <summary><span id="areas-resumo">Todas as áreas</span></summary>
-            <div id="arvore" class="arvore"></div>
-          </details>
+          <details class="areas"><summary><span id="areas-resumo">Todas as áreas</span></summary><div id="arvore" class="arvore"></div></details>
         </div>
         <span class="contador" id="contador"></span>
       </div>
-      <div class="grade grade-oportunidades" id="lista" aria-live="polite"></div>
-    </section>
+      <section class="grade" id="lista" aria-live="polite"></section>
+    </div>
   </main>
-
-  <footer>
+  <footer class="rodape">
     <p>Os dados vêm de fontes públicas e são atualizados automaticamente. Antes de se inscrever, confira o regulamento no site oficial.</p>
-    <p>Feito por <a href="https://github.com/thaynabds">Thayná Batista da Silva</a> ·
-    <a href="https://github.com/thaynabds/CongoGreyParrot">GitHub</a> ·
-    Licença GPL-3.0 ou posterior</p>
   </footer>
-
-  <script src="../tema.js" defer></script>
-  <script src="../vigia/vigia.js" defer></script>
+  <script src="../vigia/vigia.js"></script>
 </body>
 </html>
