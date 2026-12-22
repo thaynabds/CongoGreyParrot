@@ -22,7 +22,6 @@ PROGRAMS = {
     "congo-reunioes": "Congo Grey Parrot Reuniões",
     "congo-discord": "Congo Grey Parrot Discord",
     "congo-android": "Congo Grey Parrot Android",
-    "congo-vigia": "Congo Vigia (Hackathons e Concursos)",
 }
 
 
