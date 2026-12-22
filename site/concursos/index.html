@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Concursos por área</title>
+  <meta name="description" content="Concursos públicos por área de atuação, com prazos, salários e vagas destacados automaticamente.">
+  <link rel="stylesheet" href="../vigia/vigia.css">
+</head>
+<body data-tipo="concurso">
+  <header class="topo-pagina">
+    <div class="wrap">
+      <p class="voltar"><a href="../index.html">← Congo Grey Parrot</a></p>
+      <h1>Concursos por área</h1>
+      <p>Concursos abertos filtrados pela sua área, com prazos, salários e vagas destacados automaticamente. Confira sempre o edital no órgão oficial.</p>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <p class="status" id="status">Carregando…</p>
+      <div class="barra">
+        <div class="filtros">
+          <input id="busca" type="search" placeholder="Buscar pelo nome" aria-label="Buscar pelo nome">
+          <select id="filtro-area" aria-label="Área"><option value="">Todas as áreas</option></select>
+        </div>
+        <span class="contador" id="contador"></span>
+      </div>
+      <section class="grade" id="lista" aria-live="polite"></section>
+    </div>
+  </main>
+  <footer class="rodape">
+    <p>Os dados vêm de fontes públicas e são atualizados automaticamente. Antes de se inscrever, confira o regulamento no site oficial.</p>
+  </footer>
+  <script src="../vigia/vigia.js"></script>
+</body>
+</html>

@@ -126,9 +126,9 @@ def test_configuracoes_mcp_iguais():
     assert json.loads((RAIZ / ".mcp.json").read_text()) == json.loads((RAIZ / "mcp.json").read_text())
 
 
-def test_mcp_aponta_para_os_quatro_programas():
+def test_mcp_aponta_para_os_programas_e_o_vigia():
     servidores = json.loads((RAIZ / ".mcp.json").read_text())["mcpServers"]
-    assert set(servidores) == {"congo-desktop", "congo-reunioes", "congo-discord", "congo-android"}
+    assert set(servidores) == {"congo-desktop", "congo-reunioes", "congo-discord", "congo-android", "congo-vigia"}
     for nome, cfg in servidores.items():
         assert not cfg["command"].startswith("/"), f"{nome}: caminho absoluto expõe a pasta pessoal"
         assert "url" not in cfg, f"{nome}: o conector só usa stdio, sem rede"

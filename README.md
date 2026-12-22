@@ -20,17 +20,26 @@ Quatro programas independentes, nomeados a partir do *Psittacus erithacus*. Cada
 
 A descrição completa do que o Whisper e o Piper fazem, com as fontes, está em [docs/DESCRICAO.md](https://github.com/thaynabds/CongoGreyParrot/blob/main/docs/DESCRICAO.md).
 
-## Vigia de programas (site)
+## Oportunidades: Hackathons e Concursos (site)
 
-Uma página do site, em [site/programas](site/programas/), lista hackathons, bootcamps e programas de trainee com chance de contratação. Ela é linkada no menu do site principal.
+No site, o menu tem **Hackathons** (hackathons, bootcamps e trainees) e **Concursos** (filtrados por área). As duas páginas leem `site/dados/vigia.json`, gerado pelo vigia.
 
-Para atualizar a lista (só biblioteca padrão do Python, sem instalar nada):
+Tudo é controlado pelo servidor MCP do vigia (`vigia/mcp_server.py`): adicionar e configurar fontes, vigiar agora, acompanhar etapas, ver avisos e preparar inscrições. Sem custo: a leitura é feita por regras, sem IA externa.
+
+Para rodar sem MCP:
 
 ```bash
-python3 site/programas/vigiar.py
+python3 -m vigia.cli tudo
 ```
 
-As fontes ficam em `site/programas/fontes.json`. Para rodar os testes: `cd site/programas && python3 -m unittest -q test_vigiar`.
+Para os testes (sem rede):
+
+```bash
+python3 -m pip install pytest mcp
+python3 -m pytest -q vigia/tests
+```
+
+Os dados pessoais (perfil, etapas, avisos) ficam só neste computador, em `~/.local/share/congo-vigia`. O site publicado recebe apenas as fontes e os itens encontrados.
 
 ## Instalar
 
