@@ -282,11 +282,3 @@ def test_veterinario_nao_marca_medico_de_saude():
     codigos = classificar("Concurso para médico veterinário e fiscal agropecuário")
     assert "veterinaria" in codigos and "veterinaria.clinica" in codigos
     assert "saude.medico" not in codigos
-
-
-def test_areas_de_tecnologia_correlatas_existem_e_classificam():
-    from vigia.areas import classificar, normalizar_lista
-    assert "ti.ia" in classificar("Vaga de engenheiro de IA e LLM")
-    assert "ti.governanca" in classificar("Analista de compliance de TI e LGPD")
-    assert "ti.blockchain" in classificar("Desenvolvedor Solidity para contratos inteligentes")
-    assert normalizar_lista("ti.arquitetura, ti.telecom") == ["ti.arquitetura", "ti.telecom"]

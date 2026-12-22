@@ -53,17 +53,6 @@ CATALOGO: list[tuple[str, str, list[str]]] = [
 
     ("ti.embarcados", "Sistemas embarcados e IoT", ["sistemas embarcados", "iot", "internet das coisas", "microcontrolador"]),
 
-    ("ti.arquitetura", "Arquitetura de software", ["arquiteto de software", "arquiteta de software", "arquiteto de soluções", "arquitetura de software", "solution architect"]),
-    ("ti.ia", "Inteligência artificial", ["engenheiro de ia", "engenheira de ia", "engenheiro de machine learning", "ia generativa", "llm", "prompt engineer", "mlops", "inteligência artificial"]),
-    ("ti.governanca", "Governança, risco e compliance", ["governança de ti", "compliance de ti", "encarregado de dados", "dpo", "lgpd", "analista de riscos de ti", "auditoria de ti"]),
-    ("ti.servicos", "Gestão de serviços de TI", ["itil", "service desk", "gestor de serviços de ti", "gerente de serviços de ti", "gestão de serviços de ti"]),
-    ("ti.hardware", "Hardware e manutenção de computadores", ["manutenção de computadores", "técnico em informática", "hardware", "técnico em eletrônica", "montagem de computadores"]),
-    ("ti.telecom", "Telecomunicações", ["telecomunicações", "fibra óptica", "redes 5g", "telefonia", "técnico em telecomunicações"]),
-    ("ti.robotica", "Robótica e automação", ["robótica", "rpa", "automação de processos", "robô"]),
-    ("ti.blockchain", "Blockchain e Web3", ["blockchain", "web3", "smart contracts", "solidity", "contratos inteligentes"]),
-    ("ti.realidade", "Realidade virtual e aumentada", ["realidade virtual", "realidade aumentada", "metaverso"]),
-    ("ti.desenvolvimento.cms", "Desenvolvedor de sistemas web e CMS", ["wordpress", "drupal", "joomla", "magento", "desenvolvedor de sistemas web"]),
-
     ("administracao", "Administração", ["administração", "administrador", "gestão pública"]),
     ("administracao.assistente", "Assistente administrativo", ["assistente administrativo", "técnico administrativo", "auxiliar administrativo"]),
     ("administracao.gestao", "Gestão e planejamento", ["analista administrativo", "analista de gestão", "gestor público", "planejamento", "analista de planejamento"]),
