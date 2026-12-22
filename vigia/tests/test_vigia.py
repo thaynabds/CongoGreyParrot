@@ -275,3 +275,10 @@ def test_palavra_curta_e_palavra_inteira_e_radical_casa_comeco_de_palavra():
     assert motor._casa("HackHive em Oshawa", ["hack"])          # radical casa começo de palavra
     assert motor._casa("Abertura de inscrições", ["inscri"])
     assert not motor._casa("Vaga de Auxiliar", ["ux"])           # curto só casa palavra inteira
+
+
+def test_veterinario_nao_marca_medico_de_saude():
+    from vigia.areas import classificar
+    codigos = classificar("Concurso para médico veterinário e fiscal agropecuário")
+    assert "veterinaria" in codigos and "veterinaria.clinica" in codigos
+    assert "saude.medico" not in codigos
