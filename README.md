@@ -20,18 +20,6 @@ Quatro programas independentes, nomeados a partir do *Psittacus erithacus*. Cada
 
 A descrição completa do que o Whisper e o Piper fazem, com as fontes, está em [docs/DESCRICAO.md](https://github.com/thaynabds/CongoGreyParrot/blob/main/docs/DESCRICAO.md).
 
-## Vigia de programas (site)
-
-Uma página do site, em [site/programas](site/programas/), lista hackathons, bootcamps e programas de trainee com chance de contratação. Ela é linkada no menu do site principal.
-
-Para atualizar a lista (só biblioteca padrão do Python, sem instalar nada):
-
-```bash
-python3 site/programas/vigiar.py
-```
-
-As fontes ficam em `site/programas/fontes.json`. Para rodar os testes: `cd site/programas && python3 -m unittest -q test_vigiar`.
-
 ## Instalar
 
 Na pasta deste repositório, no Linux:
