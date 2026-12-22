@@ -1,8 +1,0 @@
-#!/usr/bin/env bash
-# Abre o servidor MCP do Vigia (Hackathons e Concursos). Usa o ambiente em vigia/.venv se existir.
-set -euo pipefail
-DIR="$(cd "$(dirname "$0")/.." && pwd)"
-PY="$DIR/vigia/.venv/bin/python"
-[ -x "$PY" ] || PY="python3"
-cd "$DIR"
-exec "$PY" -m vigia.mcp_server "$@"
