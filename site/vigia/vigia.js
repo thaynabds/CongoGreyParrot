@@ -60,7 +60,7 @@
 
   function cartao(item) {
     var card = el("article", "cartao");
-    var topo = el("div", "topo");
+    var topo = el("div", "cabeca-cartao");
     topo.appendChild(el("span", "etiqueta", TITULO_TIPO[item.tipo] || item.tipo));
     rotulosDeArea(item.areas || []).forEach(function (r) {
       topo.appendChild(el("span", "etiqueta area", r));
