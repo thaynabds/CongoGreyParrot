@@ -1,0 +1,14 @@
+[
+  {
+    "nome": "MLH - Hackathons",
+    "url": "https://www.mlh.com/seasons/2027/events",
+    "tipo": "Hackathon",
+    "palavras": ["hackathon", "hack"]
+  },
+  {
+    "nome": "Reprograma",
+    "url": "https://reprograma.com.br/",
+    "tipo": "Bootcamp gratuito",
+    "palavras": ["programa", "processo seletivo", "inscri", "turma"]
+  }
+]

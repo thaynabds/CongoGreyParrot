@@ -1,0 +1,119 @@
+{
+  "atualizado_em": "2026-12-22T16:16:24+00:00",
+  "fontes": [
+    {
+      "nome": "MLH - Hackathons",
+      "url": "https://www.mlh.com/seasons/2027/events",
+      "tipo": "Hackathon",
+      "status": "ok",
+      "mensagem": "",
+      "vagas": [
+        {
+          "titulo": "Toronto , Ontario Hack Canada 2027 JAN 08 - 10 Toronto, Ontario, CA In-Person Hardware",
+          "url": "https://hackcanada.org/?utm_source=mlh&utm_medium=referral&utm_campaign=events&utm_content=Hack+Canada+2027"
+        },
+        {
+          "titulo": "London , Ontario SheHacks+ 11 JAN 08 - 10 London, Ontario, CA In-Person Diversity",
+          "url": "https://www.shehacks.ca/?utm_source=mlh&utm_medium=referral&utm_campaign=events&utm_content=SheHacks%2B+11"
+        },
+        {
+          "titulo": "Hamilton , Ontario DeltaHacks JAN 09 - 10 Hamilton, Ontario, CA In-Person",
+          "url": "https://www.deltahacks.com/?utm_source=mlh&utm_medium=referral&utm_campaign=events&utm_content=DeltaHacks"
+        },
+        {
+          "titulo": "Isla Vista , CA SB Hacks XIII JAN 09 - 10 Isla Vista, CA, US In-Person Hardware",
+          "url": "https://sbhacks.com/?utm_source=mlh&utm_medium=referral&utm_campaign=events&utm_content=SB+Hacks+XIII"
+        },
+        {
+          "titulo": "Rajpura , Punjab Techacks 5.0 JAN 15 - 16 Rajpura, Punjab, IN In-Person Beginner AI",
+          "url": "https://techacks.tech/?utm_source=mlh&utm_medium=referral&utm_campaign=events&utm_content=Techacks+5.0"
+        },
+        {
+          "titulo": "Toronto , Ontario UofTHacks JAN 15 - 17 Toronto, Ontario, CA In-Person",
+          "url": "https://uofthacks.com/?utm_source=mlh&utm_medium=referral&utm_campaign=events&utm_content=UofTHacks"
+        },
+        {
+          "titulo": "Ottawa , Ontario uOttaHack 9 JAN 15 - 17 Ottawa, Ontario , CA In-Person",
+          "url": "https://2027.uottahack.ca/?utm_source=mlh&utm_medium=referral&utm_campaign=events&utm_content=uOttaHack+9"
+        },
+        {
+          "titulo": "Santa Cruz , California Cruzhacks JAN 15 - 17 Santa Cruz, California, US In-Person Beginner AI",
+          "url": "https://cruzhacks.com/?utm_source=mlh&utm_medium=referral&utm_campaign=events&utm_content=Cruzhacks"
+        },
+        {
+          "titulo": "Philadelphia , Pennsylvania DragonHacks JAN 16 - 17 Philadelphia, Pennsylvania, US In-Person Hardware Beginner AI +2 : Healthcare, Cybersecurity",
+          "url": "https://dragonhacks.xyz/?utm_source=mlh&utm_medium=referral&utm_campaign=events&utm_content=DragonHacks"
+        },
+        {
+          "titulo": "La Jolla , California DataHacks JAN 16 - 17 La Jolla, California, US In-Person",
+          "url": "https://datahacks.ds3ucsd.com/?utm_source=mlh&utm_medium=referral&utm_campaign=events&utm_content=DataHacks"
+        },
+        {
+          "titulo": "Montreal , Quebec McHacks 14 JAN 16 - 17 Montreal, Quebec, CA In-Person",
+          "url": "https://mchacks.ca/?utm_source=mlh&utm_medium=referral&utm_campaign=events&utm_content=McHacks+14"
+        },
+        {
+          "titulo": "Vancouver , British Columbia nwHacks JAN 16 - 17 Vancouver, British Columbia, CA In-Person",
+          "url": "https://nwhacks.io/?utm_source=mlh&utm_medium=referral&utm_campaign=events&utm_content=nwHacks"
+        },
+        {
+          "titulo": "Los Angeles , CA QWER Hacks JAN 16 - 17 Los Angeles, CA, US In-Person Diversity",
+          "url": "https://www.qwerhacks.com/?utm_source=mlh&utm_medium=referral&utm_campaign=events&utm_content=QWER+Hacks"
+        },
+        {
+          "titulo": "Alexandria , Virginia HackBI X JAN 16 - 17 Alexandria, Virginia, US In-Person High School",
+          "url": "https://hackbi.org/?utm_source=mlh&utm_medium=referral&utm_campaign=events&utm_content=HackBI+X"
+        },
+        {
+          "titulo": "Jaipur , Rajasthan LNMHacks 9.0 JAN 22 - 24 Jaipur, Rajasthan, IN In-Person",
+          "url": "https://lnmhacks.live/?utm_source=mlh&utm_medium=referral&utm_campaign=events&utm_content=LNMHacks+9.0"
+        },
+        {
+          "titulo": "Washington , DC Hoya Hacks JAN 22 - 24 Washington, DC, US In-Person",
+          "url": "https://www.hoyahacks.com/?utm_source=mlh&utm_medium=referral&utm_campaign=events&utm_content=Hoya+Hacks"
+        },
+        {
+          "titulo": "North York , Ontario ElleHacks JAN 29 - 31 North York, Ontario, CA In-Person Diversity Beginner",
+          "url": "https://ellehacks.com/?utm_source=mlh&utm_medium=referral&utm_campaign=events&utm_content=ElleHacks"
+        },
+        {
+          "titulo": "Kingston , Ontario QHacks JAN 29 - 31 Kingston, Ontario, CA In-Person Hardware",
+          "url": "https://qhacks.io/?utm_source=mlh&utm_medium=referral&utm_campaign=events&utm_content=QHacks"
+        },
+        {
+          "titulo": "Oshawa , Ontario HackHive JAN 29 - 31 Oshawa, Ontario, CA In-Person",
+          "url": "https://www.hackhive.ca/?utm_source=mlh&utm_medium=referral&utm_campaign=events&utm_content=HackHive"
+        },
+        {
+          "titulo": "Major League Hacking MLH Logo",
+          "url": "https://www.mlh.com/"
+        },
+        {
+          "titulo": "Upcoming Hackathons",
+          "url": "https://www.mlh.com/seasons/2027/events"
+        },
+        {
+          "titulo": "Global Hack Week",
+          "url": "https://ghw.mlh.com/"
+        }
+      ]
+    },
+    {
+      "nome": "Reprograma",
+      "url": "https://reprograma.com.br/",
+      "tipo": "Bootcamp gratuito",
+      "status": "ok",
+      "mensagem": "",
+      "vagas": [
+        {
+          "titulo": "Nosso Processo Seletivo",
+          "url": "https://reprograma.com.br/para-empresas/#processoseletivo"
+        },
+        {
+          "titulo": "Financie uma turma",
+          "url": "https://reprograma.com.br/para-empresas/"
+        }
+      ]
+    }
+  ]
+}
