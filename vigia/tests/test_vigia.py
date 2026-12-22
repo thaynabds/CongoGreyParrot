@@ -206,7 +206,7 @@ def test_servidor_mcp_expoe_as_ferramentas_esperadas():
     esperadas = {
         "listar_fontes", "adicionar_fonte", "configurar_fonte", "remover_fonte", "vigiar_agora", "listar_areas",
         "listar_itens", "definir_etapa", "listar_avisos", "marcar_aviso_lido", "resumo",
-        "salvar_perfil", "ver_perfil", "sugerir_preenchimento", "liberar_preenchimento", "plano_inscricao", "exportar_site",
+        "salvar_perfil", "liberar_preenchimento", "plano_inscricao", "exportar_site",
     }
     assert set(tool_names(build_server())) == esperadas
 
@@ -290,36 +290,3 @@ def test_areas_de_tecnologia_correlatas_existem_e_classificam():
     assert "ti.governanca" in classificar("Analista de compliance de TI e LGPD")
     assert "ti.blockchain" in classificar("Desenvolvedor Solidity para contratos inteligentes")
     assert normalizar_lista("ti.arquitetura, ti.telecom") == ["ti.arquitetura", "ti.telecom"]
-
-
-# ---------- perfil: edição à mão e sugestão pelos rótulos do formulário ----------
-
-def test_sugestao_preenche_so_o_que_o_perfil_tem_e_nunca_o_sensivel():
-    from vigia import perfil
-    dados = {"nome": "Ana", "email": "ana@exemplo.com", "cidade": "", "links": "github.com/ana"}
-    r = perfil.mapear(["Nome completo", "E-mail", "Cidade", "LinkedIn", "CPF", "Senha", "Data de nascimento", "CEP"], dados)
-    assert r["preencher_com_o_perfil"] == {"Nome completo": "Ana", "E-mail": "ana@exemplo.com", "LinkedIn": "github.com/ana"}
-    assert any("Cidade" in x for x in r["faltando_no_perfil"])
-    assert set(r["deixar_para_a_pessoa"]) == {"CPF", "Senha", "Data de nascimento"}
-    assert r["sem_correspondencia"] == ["CEP"]
-
-
-def test_rotulo_sensivel_vence_sinonimo_de_contato():
-    from vigia import perfil
-    r = perfil.mapear(["Código de verificação do celular", "Celular"], {"telefone": "11 9999"})
-    assert r["deixar_para_a_pessoa"] == ["Código de verificação do celular"]
-    assert r["preencher_com_o_perfil"] == {"Celular": "11 9999"}
-
-
-def test_edicao_a_mao_salva_com_permissao_restrita_e_mantem_o_que_nao_muda(tmp_path, monkeypatch):
-    import os
-    from vigia import perfil
-    monkeypatch.setenv("VIGIA_DADOS", str(tmp_path / "vigia.db"))
-    respostas = iter(["Ana Silva", "", "-", "", "", "", "", "", "github.com/ana"])
-    perfil.editar_interativo(entrada=lambda _p: next(respostas), saida=lambda *_a: None)
-    from vigia.inscricao import ler_perfil, perfil_padrao
-    dados = ler_perfil()
-    assert dados["nome"] == "Ana Silva"
-    assert dados["links"] == "github.com/ana"
-    assert "cidade" in dados and dados["cidade"] == ""
-    assert os.stat(perfil_padrao()).st_mode & 0o077 == 0    # só a pessoa lê

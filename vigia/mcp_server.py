@@ -19,7 +19,6 @@ from runtime import make_server, serve, user_errors  # noqa: E402
 
 from vigia import exportar, inscricao  # noqa: E402
 from vigia.armazem import ETAPAS, FREQUENCIAS, TIPOS, Armazem  # noqa: E402
-from vigia import perfil  # noqa: E402
 from vigia.areas import catalogo, normalizar_lista, termos_de  # noqa: E402
 from vigia.motor import UrlInsegura, checar_url, vigiar_fonte, vigiar_tudo  # noqa: E402
 
@@ -263,29 +262,6 @@ def build_server():
         }
         inscricao.salvar_perfil(dados)
         return "Perfil salvo neste computador."
-
-    @server.tool()
-    def ver_perfil() -> str:
-        """Mostra o perfil guardado neste computador (campos comuns, sem dados sensíveis)."""
-        return perfil.ver()
-
-    @server.tool()
-    @user_errors(ValueError)
-    def sugerir_preenchimento(rotulos: str) -> str:
-        """Dados os rótulos de um formulário (separados por vírgula, como lidos na página), diz o que
-        preencher com o perfil, o que falta, o que fica com a pessoa (CPF, senha, pagamento etc.)
-        e o que não tem correspondência. Não preenche nada sozinho."""
-        lista = [r.strip() for r in (rotulos or "").split(",") if r.strip()]
-        if not lista or len(lista) > 100:
-            raise ValueError("Informe de 1 a 100 rótulos, separados por vírgula.")
-        p = perfil.mapear([r[:120] for r in lista])
-        partes = ["Preencher com o perfil:"]
-        partes += [f"  {k}: {v}" for k, v in p["preencher_com_o_perfil"].items()] or ["  (nada)"]
-        partes += ["Faltando no perfil:"] + ([f"  {x}" for x in p["faltando_no_perfil"]] or ["  (nada)"])
-        partes += ["Com a pessoa:"] + ([f"  {x}" for x in p["deixar_para_a_pessoa"]] or ["  (nada)"])
-        partes += ["Sem correspondência:"] + ([f"  {x}" for x in p["sem_correspondencia"]] or ["  (nada)"])
-        partes.append(p["regra"])
-        return "\n".join(partes)
 
     @server.tool()
     @user_errors(ValueError, PermissionError)
