@@ -78,7 +78,7 @@ CATALOGO: list[tuple[str, str, list[str]]] = [
     ("saude", "Saúde", ["saúde", "enfermeiro", "enfermagem"]),
     ("saude.enfermagem", "Enfermagem", ["enfermeiro", "enfermeira", "enfermagem"]),
     ("saude.enfermagem.tecnico", "Técnico de enfermagem", ["técnico de enfermagem", "auxiliar de enfermagem", "técnica de enfermagem"]),
-    ("saude.medico", "Médico", ["médico generalista", "médico de família", "clínico geral", "pediatra", "cardiologista", "psiquiatra", "ginecologista"]),
+    ("saude.medico", "Médico", ["médico", "médica", "clínico geral", "pediatra", "cardiologista", "psiquiatra", "ginecologista"]),
     ("saude.farmaceutico", "Farmácia", ["farmacêutico", "farmacêutica", "técnico em farmácia", "auxiliar de farmácia"]),
     ("saude.fisioterapia", "Fisioterapia", ["fisioterapeuta", "fisioterapia"]),
     ("saude.nutricao", "Nutrição", ["nutricionista", "nutrição"]),
@@ -88,13 +88,6 @@ CATALOGO: list[tuple[str, str, list[str]]] = [
     ("saude.agente", "Agentes de saúde", ["agente comunitário de saúde", "agente de combate às endemias", "agente de saúde"]),
     ("saude.laboratorio", "Laboratório e exames", ["biomédico", "biomédica", "técnico de laboratório", "técnico em radiologia", "tecnólogo em radiologia"]),
     ("saude.administracao", "Gestão em saúde", ["gestor de saúde", "gestão em saúde", "técnico em regulação"]),
-
-    ("veterinaria", "Veterinária", ["veterinária", "veterinário", "medicina veterinária", "zootecnia"]),
-    ("veterinaria.clinica", "Clínica e atendimento animal", ["médico veterinário", "médica veterinária", "clínica veterinária", "atendimento veterinário"]),
-    ("veterinaria.inspecao", "Inspeção e vigilância sanitária", ["fiscal agropecuário", "inspetor sanitário", "vigilância sanitária", "inspeção sanitária", "fiscal de defesa agropecuária"]),
-    ("veterinaria.zootecnia", "Zootecnia e produção animal", ["zootecnista", "produção animal", "agropecuária"]),
-    ("veterinaria.auxiliar", "Auxiliar e técnico veterinário", ["técnico veterinário", "auxiliar veterinário", "tratador de animais"]),
-    ("veterinaria.laboratorio", "Laboratório veterinário", ["patologia animal", "laboratório veterinário", "análises clínicas veterinárias"]),
 ]
 
 _POR_CODIGO = {codigo: {"codigo": codigo, "nome": nome, "termos": termos} for codigo, nome, termos in CATALOGO}
