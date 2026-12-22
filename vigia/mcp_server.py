@@ -19,7 +19,7 @@ from runtime import make_server, serve, user_errors  # noqa: E402
 
 from vigia import exportar, inscricao  # noqa: E402
 from vigia.armazem import ETAPAS, FREQUENCIAS, TIPOS, Armazem  # noqa: E402
-from vigia.areas import catalogo, normalizar_lista, termos_de  # noqa: E402
+from vigia.areas import AREAS, termos_da_area  # noqa: E402
 from vigia.motor import UrlInsegura, checar_url, vigiar_fonte, vigiar_tudo  # noqa: E402
 
 MAX_TEXTO = 300
@@ -48,17 +48,6 @@ def build_server():
     server = make_server("Congo Vigia")
 
     @server.tool()
-    def listar_areas() -> str:
-        """Árvore de áreas e profissões de TI e de outras áreas, com os códigos para usar em areas.
-        Você pode escolher uma área inteira (ti), uma subárea (ti.dados) ou uma profissão (ti.dados.cientista),
-        e vários ao mesmo tempo."""
-        linhas = []
-        for no in catalogo():
-            nivel = no["codigo"].count(".")
-            linhas.append(f"{'  ' * nivel}{no['codigo']} — {no['nome']}")
-        return "\n".join(linhas)
-
-    @server.tool()
     @user_errors(ValueError, UrlInsegura, PermissionError)
     def listar_fontes() -> str:
         """Lista as fontes vigiadas, com frequência, área e a última execução."""
@@ -76,12 +65,11 @@ def build_server():
 
     @server.tool()
     @user_errors(ValueError, UrlInsegura)
-    def adicionar_fonte(nome: str, url: str, tipo: str, areas: str = "", palavras: str = "",
+    def adicionar_fonte(nome: str, url: str, tipo: str, area: str = "", palavras: str = "",
                         frequencia: str = "diaria", seguir_links: bool = True) -> str:
         """Adiciona uma página para vigiar. tipo: hackathon, bootcamp, trainee, concurso, programa ou outro.
-        frequencia: manual, diaria ou semanal. areas: um ou mais códigos separados por vírgula
-        (ex.: ti.dados.cientista, ti.seguranca); veja os códigos com listar_areas.
-        palavras: lista separada por vírgula; sem ela, usa os termos das áreas escolhidas."""
+        frequencia: manual, diaria ou semanal. area: ti, administracao, educacao ou saude (concursos).
+        palavras: lista separada por vírgula; sem ela, usa os termos da área."""
         nome = _texto(nome, "nome", 120)
         url = _texto(url, "endereço", 2048)
         checar_url(url)
@@ -89,13 +77,14 @@ def build_server():
             raise ValueError("Tipo desconhecido. Use: " + ", ".join(TIPOS))
         if frequencia not in FREQUENCIAS:
             raise ValueError("Frequência desconhecida. Use: " + ", ".join(FREQUENCIAS))
-        codigos = normalizar_lista(areas)
-        lista = _palavras(palavras) or termos_de(codigos)
+        if area and area not in AREAS:
+            raise ValueError("Área desconhecida. Use: " + ", ".join(AREAS))
+        lista = _palavras(palavras) or (termos_da_area(area) if area else [])
         if not lista:
-            raise ValueError("Informe palavras-chave ou pelo menos uma área.")
+            raise ValueError("Informe palavras-chave ou uma área.")
         store = _store()
         try:
-            novo_id = store.adicionar_fonte(nome, url, tipo, ",".join(codigos), lista, frequencia, seguir_links)
+            novo_id = store.adicionar_fonte(nome, url, tipo, area, lista, frequencia, seguir_links)
             return f"Fonte {novo_id} adicionada: {nome}."
         except Exception as erro:
             if "UNIQUE" in str(erro):
@@ -107,9 +96,8 @@ def build_server():
     @server.tool()
     @user_errors(ValueError)
     def configurar_fonte(fonte_id: int, nome: str = "", palavras: str = "", frequencia: str = "",
-                         areas: str = "", seguir_links: str = "", ativa: str = "") -> str:
-        """Muda palavras-chave, frequência, áreas, se segue links e se está ativa. Deixe em branco o que não muda.
-        areas substitui a lista inteira de códigos.
+                         area: str = "", seguir_links: str = "", ativa: str = "") -> str:
+        """Muda palavras-chave, frequência, área, se segue links e se está ativa. Deixe em branco o que não muda.
         seguir_links e ativa: 'sim' ou 'nao'."""
         store = _store()
         try:
@@ -124,8 +112,10 @@ def build_server():
                 if frequencia not in FREQUENCIAS:
                     raise ValueError("Frequência desconhecida.")
                 campos["frequencia"] = frequencia
-            if areas:
-                campos["area"] = ",".join(normalizar_lista(areas))
+            if area:
+                if area not in AREAS:
+                    raise ValueError("Área desconhecida.")
+                campos["area"] = area
             if seguir_links:
                 campos["seguir_links"] = seguir_links.lower() == "sim"
             if ativa:
@@ -172,18 +162,16 @@ def build_server():
 
     @server.tool()
     @user_errors(ValueError)
-    def listar_itens(tipo: str = "", areas: str = "", etapa: str = "", limite: int = 30) -> str:
+    def listar_itens(tipo: str = "", area: str = "", etapa: str = "", limite: int = 30) -> str:
         """Lista hackathons, bootcamps, concursos etc., do mais relevante para o menos.
-        Filtros: tipo; areas (um ou mais códigos separados por vírgula, qualquer um basta);
-        etapa (novo, interessado, inscrito, em_prova, resultado, descartado)."""
+        Filtros: tipo, área, etapa (novo, interessado, inscrito, em_prova, resultado, descartado)."""
         if tipo and tipo not in TIPOS:
             raise ValueError("Tipo desconhecido.")
         if etapa and etapa not in ETAPAS:
             raise ValueError("Etapa desconhecida.")
-        codigos = normalizar_lista(areas) or None
         store = _store()
         try:
-            itens = store.itens(tipo or None, codigos, etapa or None, max(1, min(int(limite), 200)))
+            itens = store.itens(tipo or None, area or None, etapa or None, max(1, min(int(limite), 200)))
             linhas = []
             for i in itens:
                 temas = i["resumo"].get("temas", {})

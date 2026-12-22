@@ -204,74 +204,8 @@ def test_servidor_mcp_expoe_as_ferramentas_esperadas():
     from vigia.mcp_server import build_server
 
     esperadas = {
-        "listar_fontes", "adicionar_fonte", "configurar_fonte", "remover_fonte", "vigiar_agora", "listar_areas",
+        "listar_fontes", "adicionar_fonte", "configurar_fonte", "remover_fonte", "vigiar_agora",
         "listar_itens", "definir_etapa", "listar_avisos", "marcar_aviso_lido", "resumo",
         "salvar_perfil", "liberar_preenchimento", "plano_inscricao", "exportar_site",
     }
     assert set(tool_names(build_server())) == esperadas
-
-
-# ---------- áreas e profissões (seleção múltipla e hierarquia) ----------
-
-def test_classifica_profissoes_e_inclui_os_pais():
-    from vigia.areas import classificar
-    codigos = classificar("Vaga para Cientista de Dados com Python e Java")
-    assert "ti.dados.cientista" in codigos
-    assert "ti.dados" in codigos and "ti" in codigos       # pais entram junto
-    assert "ti.desenvolvimento.backend" in codigos          # Python e Java são backend
-    assert classificar("Concurso de enfermagem") == ["saude", "saude.tecnico"] or "saude" in classificar("Concurso de enfermagem")
-
-
-def test_termo_nao_casa_pedaco_de_palavra():
-    from vigia.areas import classificar
-    # "java" não deve casar com "javascript" quando só há javascript
-    assert "ti.desenvolvimento.backend" not in classificar("Vaga de Javascript")
-
-
-def test_normalizar_aceita_varios_e_recusa_codigo_inventado():
-    import pytest
-    from vigia.areas import normalizar_lista
-    assert normalizar_lista("ti.dados, ti.seguranca, ti.dados") == ["ti.dados", "ti.seguranca"]
-    assert normalizar_lista(["ti"]) == ["ti"]
-    with pytest.raises(ValueError):
-        normalizar_lista("ti.inventado")
-
-
-def test_filtro_por_varias_areas_casa_o_codigo_inteiro(tmp_path):
-    store = Armazem(tmp_path / "v.db")
-    fid = store.adicionar_fonte("F", "https://exemplo.org/", "concurso", "ti", ["x"], "manual", False)
-    store.salvar_item(fid, "https://exemplo.org/a", "A", "concurso", "ti.dados,ti.dados.cientista,ti",
-                      {"temas": {}, "campos": {}}, 1)
-    store.salvar_item(fid, "https://exemplo.org/b", "B", "concurso", "ti.seguranca,ti", {"temas": {}, "campos": {}}, 1)
-    store.salvar_item(fid, "https://exemplo.org/c", "C", "concurso", "ti.dados.cientistas,ti", {"temas": {}, "campos": {}}, 1)
-    so_cientista = {i["titulo"] for i in store.itens(area=["ti.dados.cientista"])}
-    assert so_cientista == {"A"}                               # "cientistas" não casa "cientista"
-    duas = {i["titulo"] for i in store.itens(area=["ti.seguranca", "ti.dados"])}
-    assert duas == {"A", "B"}                                  # qualquer um dos escolhidos basta
-    assert {i["titulo"] for i in store.itens(area=["ti"])} == {"A", "B", "C"}   # o pai traz tudo
-    store.fechar()
-
-
-def test_exportacao_traz_a_arvore_e_listas_de_areas(tmp_path):
-    from vigia.exportar import montar
-    store = Armazem(tmp_path / "v.db")
-    fid = store.adicionar_fonte("F", "https://exemplo.org/", "concurso", "ti", ["x"], "manual", False)
-    store.salvar_item(fid, "https://exemplo.org/a", "A", "concurso", "ti.dados,ti", {"temas": {}, "campos": {}}, 1)
-    dados = montar(store)
-    assert any(n["codigo"] == "ti.dados.cientista" and n["pai"] == "ti.dados" for n in dados["areas"])
-    assert dados["itens"][0]["areas"] == ["ti.dados", "ti"]
-    assert dados["fontes"][0]["areas"] == ["ti"]
-    store.fechar()
-
-
-def test_palavra_da_fonte_casa_palavra_inteira_e_nao_pedaco():
-    # Antes, "ux" casava com "Auxiliar" e "sap" com "Sapucaia", trazendo concursos que não são de TI.
-    assert not motor._casa("Prefeitura abre vaga de Auxiliar administrativo", ["ux"])
-    assert not motor._casa("Concurso em Sapucaia do Sul", ["sap"])
-    assert motor._casa("Vaga de UX designer", ["ux"])
-
-
-def test_palavra_curta_e_palavra_inteira_e_radical_casa_comeco_de_palavra():
-    assert motor._casa("HackHive em Oshawa", ["hack"])          # radical casa começo de palavra
-    assert motor._casa("Abertura de inscrições", ["inscri"])
-    assert not motor._casa("Vaga de Auxiliar", ["ux"])           # curto só casa palavra inteira

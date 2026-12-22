@@ -17,9 +17,7 @@
   var lista = document.getElementById("lista");
   var status = document.getElementById("status");
   var busca = document.getElementById("busca");
-  var arvore = document.getElementById("arvore");
-  var escolhidas = {};
-  var nomes = {};
+  var filtroArea = document.getElementById("filtro-area");
   var contador = document.getElementById("contador");
   var dadosAtuais = null;
 
@@ -41,30 +39,20 @@
 
   function filtrar(itens) {
     var termo = (busca.value || "").trim().toLowerCase();
+    var area = filtroArea.value;
     return itens.filter(function (i) {
       if (pagina && i.tipo !== pagina) return false;
-      var marcadas = Object.keys(escolhidas);
-      if (marcadas.length && !(i.areas || []).some(function (c) { return escolhidas[c]; })) return false;
+      if (area && i.area !== area) return false;
       if (termo && i.titulo.toLowerCase().indexOf(termo) === -1) return false;
       return true;
     });
-  }
-
-  // Mostra só as áreas mais específicas do item (profissões, ou subáreas se não houver profissão).
-  function rotulosDeArea(codigos) {
-    var especificas = codigos.filter(function (c) {
-      return !codigos.some(function (outro) { return outro.indexOf(c + ".") === 0; });
-    });
-    return especificas.slice(0, 3).map(function (c) { return nomes[c] || c; });
   }
 
   function cartao(item) {
     var card = el("article", "cartao");
     var topo = el("div", "topo");
     topo.appendChild(el("span", "etiqueta", TITULO_TIPO[item.tipo] || item.tipo));
-    rotulosDeArea(item.areas || []).forEach(function (r) {
-      topo.appendChild(el("span", "etiqueta area", r));
-    });
+    if (item.area) topo.appendChild(el("span", "etiqueta area", item.area.toUpperCase()));
     if (item.pontuacao > 0) topo.appendChild(el("span", "relevancia", "Relevância " + item.pontuacao));
     card.appendChild(topo);
 
@@ -116,47 +104,14 @@
     itens.forEach(function (i) { lista.appendChild(cartao(i)); });
   }
 
-  // Árvore de áreas: área > subárea > profissão. Marcar um nó inclui tudo que está dentro dele.
-  function montarArvore(nos) {
-    var filhos = {};
-    nos.forEach(function (n) {
-      var p = n.pai || "";
-      (filhos[p] = filhos[p] || []).push(n);
+  function preencherAreas(itens) {
+    var areas = {};
+    itens.forEach(function (i) { if (i.area) areas[i.area] = true; });
+    Object.keys(areas).sort().forEach(function (a) {
+      var op = el("option", null, a.toUpperCase());
+      op.value = a;
+      filtroArea.appendChild(op);
     });
-    function desenhar(pai, destino) {
-      (filhos[pai] || []).forEach(function (n) {
-        var caixa = el("label", "no nivel-" + n.codigo.split(".").length);
-        var check = el("input");
-        check.type = "checkbox";
-        check.value = n.codigo;
-        check.addEventListener("change", function () {
-          if (check.checked) escolhidas[n.codigo] = true; else delete escolhidas[n.codigo];
-          desenhar2();
-        });
-        caixa.appendChild(check);
-        caixa.appendChild(el("span", null, " " + n.nome));
-        destino.appendChild(caixa);
-        var sub = el("div", "subnos");
-        destino.appendChild(sub);
-        desenhar(n.codigo, sub);
-      });
-    }
-    arvore.textContent = "";
-    desenhar("", arvore);
-    var limpar = el("button", "limpar", "Limpar seleção");
-    limpar.type = "button";
-    limpar.addEventListener("click", function () {
-      escolhidas = {};
-      arvore.querySelectorAll("input").forEach(function (c) { c.checked = false; });
-      desenhar2();
-    });
-    arvore.appendChild(limpar);
-  }
-
-  function desenhar2() {
-    var n = Object.keys(escolhidas).length;
-    document.getElementById("areas-resumo").textContent = n ? n + " área(s) escolhida(s)" : "Todas as áreas";
-    desenhar();
   }
 
   function atualizarStatus(dados) {
@@ -167,6 +122,7 @@
   }
 
   busca.addEventListener("input", desenhar);
+  filtroArea.addEventListener("change", desenhar);
 
   fetch("../dados/vigia.json", { cache: "no-store" })
     .then(function (r) {
@@ -176,8 +132,7 @@
     .then(function (dados) {
       dadosAtuais = dados;
       atualizarStatus(dados);
-      (dados.areas || []).forEach(function (n) { nomes[n.codigo] = n.nome; });
-      montarArvore(dados.areas || []);
+      preencherAreas(dados.itens || []);
       desenhar();
     })
     .catch(function () {

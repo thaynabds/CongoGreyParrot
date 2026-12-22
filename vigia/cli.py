@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 from .armazem import Armazem, FREQUENCIAS, TIPOS
-from .areas import normalizar_lista, termos_de
+from .areas import AREAS, termos_da_area
 from .exportar import gravar, montar
 from .motor import UrlInsegura, checar_url, vigiar_tudo
 
@@ -29,10 +29,12 @@ def sincronizar_fontes_publicas(store: Armazem, caminho: Path = FONTES_PUBLICAS)
         checar_url(e["url"], resolver=False)
         if e["tipo"] not in TIPOS or e.get("frequencia", "diaria") not in FREQUENCIAS:
             raise ValueError(f"Entrada inválida em fontes_publicas.json: {e['nome']}")
-        codigos = normalizar_lista(e.get("areas", ""))
-        palavras = e.get("palavras") or termos_de(codigos)
+        area = e.get("area", "")
+        if area and area not in AREAS:
+            raise ValueError(f"Área inválida em fontes_publicas.json: {area}")
+        palavras = e.get("palavras") or (termos_da_area(area) if area else [])
         try:
-            store.adicionar_fonte(e["nome"], e["url"], e["tipo"], ",".join(codigos), palavras,
+            store.adicionar_fonte(e["nome"], e["url"], e["tipo"], area, palavras,
                                   e.get("frequencia", "diaria"), e.get("seguir_links", True))
             novas += 1
         except sqlite3.IntegrityError:

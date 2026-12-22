@@ -152,10 +152,8 @@ class Armazem:
             sql += " AND tipo = ?"
             args.append(tipo)
         if area:
-            codigos = [area] if isinstance(area, str) else list(area)
-            # area guarda os códigos separados por vírgula; casa o código inteiro, nunca um pedaço.
-            sql += " AND (" + " OR ".join("(',' || area || ',') LIKE ?" for _ in codigos) + ")"
-            args.extend(f"%,{c},%" for c in codigos)
+            sql += " AND area = ?"
+            args.append(area)
         if etapa:
             sql += " AND etapa = ?"
             args.append(etapa)

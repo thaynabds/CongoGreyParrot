@@ -81,18 +81,3 @@ footer.rodape { color: var(--suave); font-size: .85rem; padding: 0 20px 28px; ma
   .grade { grid-template-columns: 1fr; }
   .relevancia { margin-left: 0; }
 }
-details.areas { position: relative; flex: 0 1 260px; }
-details.areas summary {
-  list-style: none; cursor: pointer; padding: 9px 12px; border: 1px solid var(--borda);
-  border-radius: 8px; background: #fff; color: var(--texto);
-}
-details.areas summary::-webkit-details-marker { display: none; }
-.arvore {
-  position: absolute; z-index: 5; top: calc(100% + 6px); left: 0; width: min(420px, 90vw);
-  max-height: 60vh; overflow: auto; background: #fff; border: 1px solid var(--borda);
-  border-radius: 10px; padding: 10px 12px; box-shadow: 0 8px 24px rgba(0,0,0,.08);
-}
-.arvore label { display: block; padding: 2px 0; cursor: pointer; }
-.arvore .nivel-1 { font-weight: 600; margin-top: 6px; }
-.arvore .subnos { padding-left: 18px; }
-.arvore .limpar { margin-top: 8px; font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--borda); background: var(--verde-claro); cursor: pointer; }
